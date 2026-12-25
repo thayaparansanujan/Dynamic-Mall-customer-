@@ -2200,28 +2200,6 @@ body.svc-detail-open{overflow:hidden}
   ]
 }
 
-// My Dynamic SEO landing-page deep links.
-// A visitor arriving at /?service=... is opened into the existing service UI.
-const dgeSeoServiceRoutes = {
-  'shopping': 'Shopping',
-  'vehicle-repair-wash': 'Vehicle Services',
-  'manpower-services': 'Manpower Services',
-  'house-business-rent': 'House or Business Place Rent',
-  'event-management': 'Event Management',
-  'job-bank': 'Job Bank',
-  'business-services': 'Business Services',
-  'boat-services': 'Boat Services',
-  'classes': 'Classes',
-  'property-maintenance': 'Property Maintenance',
-  'loan-application': 'Loan Application',
-  'real-estate': 'Real Estate',
-  'driving-learners': 'Driving Learners'
-};
-const dgeSeoRequestedService = new URLSearchParams(window.location.search).get('service');
-if (dgeSeoRequestedService && Object.prototype.hasOwnProperty.call(dgeSeoServiceRoutes, dgeSeoRequestedService)) {
-  openPlatformSection(dgeSeoServiceRoutes[dgeSeoRequestedService]);
-}
-
 </script>
 
 </head><body>
@@ -3788,6 +3766,30 @@ document.addEventListener('click',event=>{const trigger=event.target.closest('[d
 document.addEventListener('click',async event=>{if(!event.target.closest('#svcLoanCheck'))return;const ref=$('svcLoanRef').value.trim(),box=$('svcLoanStatus');box.hidden=false;box.textContent='Checking…';if(!ref){box.textContent='Enter your application reference number.';return}const {data,error}=await supabase.rpc('lookup_loan_application_status',{p_reference_number:ref});if(error){box.textContent='Status lookup is temporarily unavailable.';return}const row=Array.isArray(data)?data[0]:data;if(!row){box.textContent='No application found for this reference number.';return}box.textContent='Status: '+String(row.status).replaceAll('_',' ').toUpperCase()+(row.admin_reason?'\nAdmin reason: '+row.admin_reason:'')+(row.approved_amount!==null?'\nApproved amount: '+svcPrice(row.approved_amount):'')});
 document.addEventListener('click',async event=>{if(!event.target.closest('#svcInvestmentCheck'))return;const nic=$('svcInvestmentNIC').value.trim(),box=$('svcInvestmentStatus');box.hidden=false;box.textContent='Checking…';if(!nic){box.textContent='Enter your NIC number.';return}const {data,error}=await supabase.rpc('lookup_business_investment_status',{p_nic_number:nic});if(error){box.textContent='Status lookup is temporarily unavailable.';return}const row=Array.isArray(data)?data[0]:data;if(!row){box.textContent='No application found for this NIC number.';return}box.textContent='Status: '+String(row.status).replaceAll('_',' ').toUpperCase()+(row.status==='rejected'&&row.rejection_reason?'\nReason: '+row.rejection_reason:'')+(row.requested_budget!==null?'\nRequested budget: '+svcPrice(row.requested_budget):'')+(row.status==='approved'&&row.final_budget!==null?'\nFinal approved budget: '+svcPrice(row.final_budget):'')});
 
+
+
+
+// My Dynamic SEO landing-page deep links.
+// A visitor arriving at /?service=... is opened into the existing service UI.
+const dgeSeoServiceRoutes = {
+  'shopping': 'Shopping',
+  'vehicle-repair-wash': 'Vehicle Services',
+  'manpower-services': 'Manpower Services',
+  'house-business-rent': 'House or Business Place Rent',
+  'event-management': 'Event Management',
+  'job-bank': 'Job Bank',
+  'business-services': 'Business Services',
+  'boat-services': 'Boat Services',
+  'classes': 'Classes',
+  'property-maintenance': 'Property Maintenance',
+  'loan-application': 'Loan Application',
+  'real-estate': 'Real Estate',
+  'driving-learners': 'Driving Learners'
+};
+const dgeSeoRequestedService = new URLSearchParams(window.location.search).get('service');
+if (dgeSeoRequestedService && Object.prototype.hasOwnProperty.call(dgeSeoServiceRoutes, dgeSeoRequestedService)) {
+  openPlatformSection(dgeSeoServiceRoutes[dgeSeoRequestedService]);
+}
 
 
 </script><script>
